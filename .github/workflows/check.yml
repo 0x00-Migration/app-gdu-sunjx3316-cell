@@ -49,8 +49,11 @@ jobs:
           retention-days: 30
       - name: Exercise all four tasks in the Linux app window
         run: |
-          if ! dpkg-query -W -f='${Status}' mesa-vulkan-drivers 2>/dev/null | grep -q 'install ok installed'; then
-            sudo apt-get update -qq
-            sudo apt-get install -y mesa-vulkan-drivers
-          fi
-          acdev test --timeout 120000
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends mesa-vulkan-drivers libgstreamer-plugins-base1.0-0 libgstreamer-plugins-bad1.0-0
+          export XDG_RUNTIME_DIR="$RUNNER_TEMP/gdu-runtime"
+          install -d -m 0700 "$XDG_RUNTIME_DIR"
+          acdev test --timeout 120000 || {
+            find .acde/test-results -name output.log -exec tail -n 60 {} \;
+            exit 1
+          }
