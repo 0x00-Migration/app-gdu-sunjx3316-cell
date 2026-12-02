@@ -1,4 +1,15 @@
 export default {
-  intro: 'Edit index.html and src/main.js; acdev dev reloads the page.',
-  status: 'Language {language} · {time}',
+  partialScan: 'Some items could not be read. Totals cover the items that were scanned.',
+  demoRoot: 'Sample workspace', documentsRoot: 'Documents', downloadsRoot: 'Downloads',
+  title: 'Disk usage analyzer', pickerIntro: 'Choose a directory to find its largest files and folders.', resultsIntro: 'Explore the space used here or open a folder for a closer look.',
+  changeLocation: 'Change directory', rescan: 'Scan again', retry: 'Retry', chooseDirectory: 'Choose a directory', location: 'Storage location',
+  browseHint: 'Open a subdirectory or scan the current location.', scan: 'Scan this directory', subdirectories: 'Subdirectories', usedSpace: 'Space used', distribution: 'Space distribution',
+  contents: 'Directory contents', sizeOrder: 'Largest first', name: 'Name', size: 'Size', share: 'Share', actions: 'Actions',
+  emptyScan: 'This directory is empty.', deleteTitle: 'Delete file?', deleteDescription: 'This will permanently delete the file.', cancel: 'Cancel', delete: 'Delete',
+  deleting: 'Deleting…', deleteNamed: 'Delete file {name}', openNamed: 'Open folder {name}', file: 'File', directory: 'Folder', other: 'Other usage', browsePath: 'Directory location',
+  scanPath: 'Scanned directory', scanResults: 'Scan results', loadingRoots: 'Loading storage locations…', noRoots: 'No accessible storage locations.',
+  loadingFolders: 'Loading subdirectories…', noFolders: 'No subdirectories. You can scan this location.', scanning: 'Scanning directory…', scanFailed: 'The scan could not be completed.',
+  rootError: 'Could not load storage locations.', foldersError: 'Could not read subdirectories.', scanError: 'Could not scan this directory.', deleteError: 'Could not delete this file.',
+  foldersCount: '{n} subdirectories', resultCount: '{folders} folders · {files} files', zeroUsage: 'This directory uses 0 B.', scanned: 'Scan complete. Space used: {size}.',
+  deleted: 'Deleted {name}.', selectRoot: 'Select a storage location', unavailable: 'The service returned unusable data.', statusError: 'Request failed ({status}).',
 }

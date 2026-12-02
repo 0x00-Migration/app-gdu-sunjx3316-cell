@@ -1,23 +1,28 @@
 import en from './locales/en.js'
 import zh from './locales/zh.js'
 
-const catalogs = { en, zh }
+const catalogs = { zh, en }
+const preference = 'gdu.language'
 
-function pick(tag) {
-  if (tag in catalogs) return tag
+function preferredLocale() {
   try {
-    const { language } = new Intl.Locale(tag)
-    if (language in catalogs) return language
+    const saved = localStorage.getItem(preference)
+    if (Object.hasOwn(catalogs, saved)) return saved
   } catch {}
-  return 'en'
+  return navigator.language.toLowerCase().startsWith('en') ? 'en' : 'zh'
 }
 
-export const locale = pick(navigator.language)
-const messages = { ...en, ...catalogs[locale] }
+export let locale = preferredLocale()
+
+export function setLocale(value) {
+  if (!Object.hasOwn(catalogs, value)) return
+  locale = value
+  try { localStorage.setItem(preference, value) } catch {}
+}
 
 export function t(key, values = {}) {
-  const text = messages[key] ?? key
-  return text.replace(/\{(\w+)\}/g, (all, name) => (name in values ? String(values[name]) : all))
+  const text = catalogs[locale][key] ?? zh[key] ?? key
+  return text.replace(/\{(\w+)\}/g, (all, name) => name in values ? String(values[name]) : all)
 }
 
 export function translate(root = document) {

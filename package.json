@@ -1,10 +1,12 @@
 {
-  "name": "my-app",
+  "name": "gdu",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "acdev dev",
-    "build": "acdev build",
+    "preview": "node server.mjs",
+    "build": "bun tools/build-ui.mjs",
+    "package": "acdev build",
     "check": "acdev check"
   },
   "devDependencies": {

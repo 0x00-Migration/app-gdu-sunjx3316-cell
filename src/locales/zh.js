@@ -1,4 +1,15 @@
 export default {
-  intro: '编辑 index.html 和 src/main.js，acdev dev 会自动刷新页面。',
-  status: '语言 {language} · {time}',
+  partialScan: '部分内容无法读取，统计仅包含成功扫描的项目。',
+  demoRoot: '示例工作区', documentsRoot: '文档', downloadsRoot: '下载',
+  title: '磁盘用量分析', pickerIntro: '选择一个目录，查看哪些文件和子目录占用了最多空间。', resultsIntro: '查看当前目录的空间分布，打开子目录可继续分析。',
+  changeLocation: '更换目录', rescan: '重新扫描', retry: '重试', chooseDirectory: '选择扫描目录', location: '存储位置',
+  browseHint: '可以打开子目录，也可以直接扫描当前位置。', scan: '扫描此目录', subdirectories: '子目录', usedSpace: '已用空间', distribution: '空间分布',
+  contents: '目录内容', sizeOrder: '按占用空间降序', name: '名称', size: '大小', share: '占比', actions: '操作',
+  emptyScan: '此目录为空。', deleteTitle: '删除文件？', deleteDescription: '此操作会永久删除该文件。', cancel: '取消', delete: '删除',
+  deleting: '正在删除…', deleteNamed: '删除文件 {name}', openNamed: '打开目录 {name}', file: '文件', directory: '目录', other: '其他占用', browsePath: '目录位置',
+  scanPath: '扫描目录', scanResults: '扫描结果', loadingRoots: '正在加载存储位置…', noRoots: '没有可访问的存储位置。',
+  loadingFolders: '正在读取子目录…', noFolders: '没有子目录，可以直接扫描当前位置。', scanning: '正在扫描目录…', scanFailed: '扫描未完成。',
+  rootError: '无法加载存储位置。', foldersError: '无法读取子目录。', scanError: '无法扫描此目录。', deleteError: '无法删除此文件。',
+  foldersCount: '{n} 个子目录', resultCount: '{folders} 个目录 · {files} 个文件', zeroUsage: '当前目录占用 0 B。', scanned: '扫描完成，已用空间 {size}。',
+  deleted: '已删除 {name}。', selectRoot: '选择存储位置', unavailable: '服务未返回可用数据。', statusError: '请求失败（{status}）。',
 }

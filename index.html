@@ -1,22 +1,109 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <title>My App</title>
-    <style>
-      :root { color-scheme: light dark }
-      body { margin: 0; padding: 32px; font: 15px/1.5 system-ui, sans-serif; color: #1f1d26; background: #f6f5fa }
-      h1 { margin: 0 0 8px; font-size: 22px }
-      @media (prefers-color-scheme: dark) {
-        body { color: #e8e6f0; background: #1f1d26 }
-      }
-    </style>
+    <title>gdu · 磁盘用量分析</title>
+    <link rel="stylesheet" href="./src/style.css" />
   </head>
   <body>
-    <h1>My App</h1>
-    <p data-i18n="intro"></p>
-    <p id="status"></p>
+    <header class="app-bar">
+      <div class="app-bar-inner">
+        <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>gdu</div>
+        <select id="language" aria-label="界面语言 / Interface language">
+          <option value="zh" lang="zh">中文</option>
+          <option value="en" lang="en">English</option>
+        </select>
+      </div>
+    </header>
+    <main>
+      <div class="page-head">
+        <div>
+          <h1 data-i18n="title">磁盘用量分析</h1>
+          <p id="intro" class="muted"></p>
+        </div>
+        <div id="result-actions" class="actions" hidden>
+          <button id="choose" type="button" class="button secondary" data-i18n="changeLocation">更换目录</button>
+          <button id="rescan" type="button" class="button primary" data-i18n="rescan">重新扫描</button>
+        </div>
+      </div>
+
+      <div id="notice" class="notice" role="alert" hidden>
+        <span id="notice-text"></span>
+        <button id="retry" type="button" class="text-button" data-i18n="retry">重试</button>
+      </div>
+
+      <section id="picker" class="panel picker" aria-labelledby="picker-title">
+        <div class="picker-side">
+          <h2 id="picker-title" data-i18n="chooseDirectory">选择扫描目录</h2>
+          <label for="root" class="field-label" data-i18n="location">存储位置</label>
+          <select id="root"></select>
+          <p class="muted picker-hint" data-i18n="browseHint">打开右侧的子目录，或直接扫描当前位置。</p>
+          <button id="scan" type="button" class="button primary" disabled>
+            <span class="play" aria-hidden="true"></span><span data-i18n="scan">扫描此目录</span>
+          </button>
+        </div>
+        <div class="picker-browser">
+          <nav id="browse-path" class="crumbs" tabindex="-1" aria-label="目录位置"></nav>
+          <div class="directory-head">
+            <h3 data-i18n="subdirectories">子目录</h3>
+            <span id="directory-count" class="count"></span>
+          </div>
+          <div id="directories"></div>
+        </div>
+      </section>
+
+      <section id="results" aria-label="扫描结果" hidden>
+        <nav id="scan-path" class="crumbs results-path" tabindex="-1" aria-label="扫描目录"></nav>
+        <div id="scan-state" class="panel middle-state" hidden></div>
+        <div id="data" hidden>
+          <p id="partial" class="notice" role="status" data-i18n="partialScan" hidden>部分内容无法读取，统计仅包含成功扫描的项目。</p>
+          <section class="panel summary" aria-labelledby="summary-heading">
+            <div class="summary-main">
+              <h2 id="summary-heading" data-i18n="usedSpace">已用空间</h2>
+              <div id="total" class="total"></div>
+              <p id="item-count" class="muted"></p>
+            </div>
+            <div class="chart-area">
+              <h3 data-i18n="distribution">空间分布</h3>
+              <div id="chart" class="chart" aria-hidden="true"></div>
+              <ul id="legend" class="legend"></ul>
+            </div>
+          </section>
+          <section class="panel listing" aria-labelledby="list-heading">
+            <div class="listing-head">
+              <h2 id="list-heading" data-i18n="contents">目录内容</h2>
+              <span class="sort-note" data-i18n="sizeOrder">按占用空间降序</span>
+            </div>
+            <div class="table-frame">
+              <table>
+                <thead><tr>
+                  <th scope="col" data-i18n="name">名称</th>
+                  <th scope="col" class="size-col" data-i18n="size">大小</th>
+                  <th scope="col" class="share-col" data-i18n="share">占比</th>
+                  <th scope="col" class="action-col"><span class="sr-only" data-i18n="actions">操作</span></th>
+                </tr></thead>
+                <tbody id="entries"></tbody>
+              </table>
+            </div>
+            <p id="empty-scan" class="middle-state muted" data-i18n="emptyScan" hidden>此目录为空。</p>
+          </section>
+        </div>
+      </section>
+      <div id="live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+    </main>
+    <div class="dialog-shade" aria-hidden="true"></div>
+    <dialog id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-description">
+      <h2 id="confirm-title" data-i18n="deleteTitle">删除文件？</h2>
+      <p id="delete-target" dir="auto"></p>
+      <p id="confirm-description" class="muted" data-i18n="deleteDescription">此操作会永久删除该文件。</p>
+      <p id="delete-error" class="dialog-error" role="alert" hidden></p>
+      <div class="actions">
+        <button id="cancel-delete" type="button" class="button secondary" data-i18n="cancel" autofocus>取消</button>
+        <button id="confirm-delete" type="button" class="button danger" data-i18n="delete">删除</button>
+      </div>
+    </dialog>
     <script type="module" src="./src/main.js"></script>
   </body>
 </html>
